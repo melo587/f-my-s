@@ -1,90 +1,94 @@
 
-const screens = document.querySelectorAll(".screen");
+// Birthday surprise for Manal
 
-function showScreen(id) {
-  screens.forEach(screen => {
-    screen.classList.remove("active");
+const screens = document.querySelectorAll('.screen');
+const floatingDecor = document.getElementById('floatingDecor');
+
+
+// MOVE BETWEEN SCREENS
+
+function showScreen(screenId) {
+
+  screens.forEach((screen) => {
+
+    const isActive = screen.id === screenId;
+
+    screen.classList.toggle('active', isActive);
+
+    screen.hidden = !isActive;
+
   });
 
-  document.getElementById(id).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
 }
 
-// Stage 1: Start the surprise
-function startSurprise() {
-  showScreen("cake");
+
+// BUTTON NAVIGATION
+
+document.querySelectorAll('[data-next]').forEach((button) => {
+
+  button.addEventListener('click', () => {
+
+    showScreen(button.dataset.next);
+
+  });
+
+});
+
+
+// FLOATING HEARTS AND SPARKLES
+
+const symbols = ['♥', '✦', '♡', '✧'];
+
+function createFloatingDecoration() {
+
+  if (!floatingDecor) return;
+
+  const decoration = document.createElement('span');
+
+  decoration.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  decoration.style.left = `${Math.random() * 100}%`;
+
+  decoration.style.fontSize =
+    `${12 + Math.random() * 15}px`;
+
+  decoration.style.animationDuration =
+    `${8 + Math.random() * 7}s`;
+
+  decoration.style.opacity =
+    `${0.25 + Math.random() * 0.4}`;
+
+  floatingDecor.appendChild(decoration);
+
+
+  window.setTimeout(() => {
+
+    decoration.remove();
+
+  }, 16000);
+
 }
 
-// Stage 2: Blow out the candle
-function blowCandle() {
-  const flame = document.getElementById("flame");
-  const button = document.getElementById("blowButton");
 
-  flame.classList.add("out");
-  button.textContent = "Your wish is on its way! 💗";
-  button.disabled = true;
+// START THE FLOATING ANIMATION
 
-  setTimeout(() => {
-    showScreen("birthday");
-    celebrate();
-  }, 1800);
+const reduceMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
+
+if (!reduceMotion) {
+
+  window.setInterval(createFloatingDecoration, 700);
+
 }
 
-// Stage 3: Floating hearts
-function celebrate() {
-  const hearts = document.getElementById("hearts");
-  const symbols = ["💗", "💕", "❤️", "💖", "✨", "🌸"];
 
-  for (let i = 0; i < 35; i++) {
-    setTimeout(() => {
-      const heart = document.createElement("span");
+// START WITH THE WELCOME SCREEN
 
-      heart.className = "heart";
-      heart.textContent =
-        symbols[Math.floor(Math.random() * symbols.length)];
-
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (18 + Math.random() * 24) + "px";
-      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
-
-      hearts.appendChild(heart);
-
-      heart.addEventListener("animationend", () => {
-        heart.remove();
-      });
-    }, i * 100);
-  }
-}
-
-// Stage 4: Show the flower gift
-function showFlowers() {
-  showScreen("gift");
-  celebrate();
-}
-
-// Replay the surprise
-function restartSurprise() {
-  document.getElementById("flame").classList.remove("out");
-
-  const button = document.getElementById("blowButton");
-  button.textContent = "Blow the Candle! 💨";
-  button.disabled = false;
-
-  showScreen("question");
-}
-
-// Gentle floating hearts in the background
-setInterval(() => {
-  const hearts = document.getElementById("hearts");
-  const heart = document.createElement("span");
-
-  heart.className = "heart";
-  heart.textContent = Math.random() > 0.5 ? "💕" : "💗";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (14 + Math.random() * 15) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 4) + "s";
-
-  hearts.appendChild(heart);
-
-  heart.addEventListener("animationend", () => heart.remove());
-}, 900);
+showScreen('welcome');

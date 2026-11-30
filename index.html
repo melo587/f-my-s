@@ -4,105 +4,471 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For My Sister 🌹</title>
+  <meta name="theme-color" content="#8f241e">
+  <meta name="description" content="A little birthday surprise made with love for Manal.">
+
+  <title>For Manal — A Birthday Surprise</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
 
-  <div class="hearts" id="hearts"></div>
+  <div class="ambient-glow glow-one"></div>
+  <div class="ambient-glow glow-two"></div>
+  <div class="floating-decor" id="floatingDecor"></div>
 
-  <!-- Stage 1: First question -->
-  <section class="screen active" id="question">
-    <div class="card">
-      <div class="emoji">💗</div>
-      <h1>Hey, Beautiful Sister!</h1>
-      <p>I have a little surprise for you...</p>
-      <h2>Are you ready? 🎀</h2>
-      <button onclick="startSurprise()">YES! 💕</button>
-    </div>
-  </section>
+  <main>
 
-  <!-- Stage 2: Blow the candle -->
-  <section class="screen" id="cake">
-    <div class="card">
-      <h1>Make a Wish! 🎂</h1>
-      <p>Click the candle to blow it out!</p>
+    <!-- SCREEN 1: WELCOME -->
 
-      <div class="cake">
-        <div class="flame" id="flame">🔥</div>
-        <div class="candle" id="candle"></div>
-        <div class="cake-top"></div>
-        <div class="cake-body">
-          <span>💗</span> <span>💕</span> <span>💗</span>
-        </div>
-        <div class="cake-plate"></div>
-      </div>
+    <section class="screen active" id="welcome">
 
-      <button id="blowButton" onclick="blowCandle()">
-        Blow the Candle! 💨
-      </button>
-    </div>
-  </section>
+      <div class="content welcome-card">
 
-  <!-- Stage 3: Birthday message -->
-  <section class="screen" id="birthday">
-    <div class="card birthday-card">
-      <div class="big-heart">💖</div>
-      <h1 class="birthday-title">Happy Birthday!</h1>
-      <h2>To the Best Sister Ever 🌷</h2>
-      <p>
-        You make life more beautiful just by being in it.
-        May your days be filled with love, laughter,
-        happiness, and all your sweetest dreams.
-      </p>
-      <p class="love">I love you so much, sis! 💋</p>
-      <button onclick="showFlowers()">Open Your Gift 🎁</button>
-    </div>
-  </section>
-
-  <!-- Stage 4: Animated flower gift -->
-  <section class="screen" id="gift">
-    <div class="card flower-card">
-      <h1>Your Gift, My Love 🌸</h1>
-      <p>A little bouquet for my favorite sister!</p>
-
-      <div class="bouquet">
-        <div class="flower flower-one">
-          <div class="petals">🌸</div>
-          <div class="stem"></div>
-        </div>
-        <div class="flower flower-two">
-          <div class="petals">🌹</div>
-          <div class="stem"></div>
-        </div>
-        <div class="flower flower-three">
-          <div class="petals">🌷</div>
-          <div class="stem"></div>
-        </div>
-        <div class="flower flower-four">
-          <div class="petals">🌺</div>
-          <div class="stem"></div>
-        </div>
-        <div class="flower flower-five">
-          <div class="petals">🌸</div>
-          <div class="stem"></div>
-        </div>
-      </div>
-
-      <div class="gift-message">
-        <h2>For You, Always 💝</h2>
-        <p>
-          No gift could ever be as precious as having you
-          as my sister. Keep shining, keep smiling,
-          and never forget how special you are.
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          A little something made with love
+          <span class="eyebrow-line"></span>
         </p>
-        <p class="signature">Forever your loving sibling 💗</p>
+
+        <div class="hero-heart">♥</div>
+
+        <h1>
+          Hi, <span class="script-name">Manal</span>!
+        </h1>
+
+        <p class="lead">
+          Today is all about you, beautiful.
+        </p>
+
+        <p class="intro-copy">
+          I made you a little surprise.
+          Take a breath, smile, and let the magic begin…
+        </p>
+
+        <button class="primary-button" data-next="birthday">
+          Open your surprise ✦
+        </button>
+
+        <p class="tiny-note">
+          Made especially for you ♡
+        </p>
+
       </div>
 
-      <button onclick="restartSurprise()">Replay the Surprise ↻</button>
-    </div>
-  </section>
+    </section>
 
-  <script src="script.js"></script>
+
+    <!-- SCREEN 2: BIRTHDAY -->
+
+    <section class="screen" id="birthday" hidden>
+
+      <div class="content birthday-card">
+
+        <p class="eyebrow">
+          Today, we celebrate you
+        </p>
+
+        <div class="cake-wrap">
+
+          <span class="cake-sparkle sparkle-a">✦</span>
+          <span class="cake-sparkle sparkle-b">✧</span>
+
+          <div class="candle">
+            <span class="flame"></span>
+          </div>
+
+          <div class="cake-top"></div>
+          <div class="cake-middle"></div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+
+        </div>
+
+        <h1>
+          Happy Birthday,<br>
+          <span class="script-name">Manal</span>!
+          <span class="title-heart">♥</span>
+        </h1>
+
+        <p class="lead">
+          To my wonderful sister
+        </p>
+
+        <p class="intro-copy">
+          May your days be as warm as the sunset,
+          as bright as the stars, and as lovely as your heart.
+        </p>
+
+        <div class="celebration-ribbon">
+          ✧ &nbsp; LOVE · LAUGHTER · LITTLE MOMENTS &nbsp; ✧
+        </div>
+
+        <button class="primary-button" data-next="gifts">
+          Discover your gift ♡
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 3: THE GOLD BRACELET -->
+
+    <section class="screen" id="gifts" hidden>
+
+      <div class="content gifts-content">
+
+        <p class="eyebrow">
+          A little sparkle, just for you
+        </p>
+
+        <h1>
+          Made with love <span class="title-heart">♥</span>
+        </h1>
+
+
+        <div class="bracelet-stage">
+
+          <svg
+            class="bracelet-art"
+            viewBox="0 0 560 390"
+            role="img"
+            aria-labelledby="braceletTitle braceletDescription"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+
+            <title id="braceletTitle">
+              An animated stack of golden bangles
+            </title>
+
+            <desc id="braceletDescription">
+              A hand-drawn golden bracelet made of several
+              slim bangles, with sparkling stone-like details
+              and engraved edges.
+            </desc>
+
+
+            <defs>
+
+              <!-- GOLD COLOR -->
+
+              <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="0">
+
+                <stop offset="0" stop-color="#8b4d10"/>
+                <stop offset=".16" stop-color="#d99a32"/>
+                <stop offset=".32" stop-color="#fff0a5"/>
+                <stop offset=".47" stop-color="#b8751b"/>
+                <stop offset=".62" stop-color="#ffe9a0"/>
+                <stop offset=".8" stop-color="#c58322"/>
+                <stop offset="1" stop-color="#75400e"/>
+
+              </linearGradient>
+
+
+              <linearGradient id="goldEdge" x1="0" y1="0" x2="0" y2="1">
+
+                <stop offset="0" stop-color="#fff4c5"/>
+                <stop offset=".28" stop-color="#e5ae4d"/>
+                <stop offset=".72" stop-color="#9a5b15"/>
+                <stop offset="1" stop-color="#f9d77d"/>
+
+              </linearGradient>
+
+
+              <linearGradient id="diamondShine" x1="0" y1="0" x2="1" y2="1">
+
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".5" stop-color="#fff6d5"/>
+                <stop offset="1" stop-color="#d8b978"/>
+
+              </linearGradient>
+
+
+              <filter id="braceletShadow">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+
+
+              <filter id="softGlow">
+
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+
+              </filter>
+
+            </defs>
+
+
+            <!-- SHADOW -->
+
+            <ellipse
+              cx="278"
+              cy="335"
+              rx="178"
+              ry="19"
+              fill="#3d1718"
+              opacity=".2"
+              filter="url(#braceletShadow)"
+            />
+
+
+            <!-- BRACELET STACK -->
+
+            <g class="bracelet-stack" transform="rotate(-13 280 190)">
+
+
+              <!-- BANGLE 1 -->
+
+              <g class="bangle" transform="translate(145 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+
+              <!-- BANGLE 2 -->
+
+              <g class="bangle" transform="translate(177 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+
+              <!-- BANGLE 3 -->
+
+              <g class="bangle" transform="translate(209 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+
+              <!-- BANGLE 4 -->
+
+              <g class="bangle" transform="translate(241 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+
+              <!-- BANGLE 5 -->
+
+              <g class="bangle" transform="translate(273 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+
+              <!-- BANGLE 6 -->
+
+              <g class="bangle" transform="translate(305 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+
+              <!-- BANGLE 7 -->
+
+              <g class="bangle" transform="translate(337 184)">
+
+                <ellipse class="bangle-shadow" rx="54" ry="124"/>
+                <ellipse class="bangle-metal" rx="54" ry="124"/>
+                <ellipse class="bangle-edge" rx="46" ry="116"/>
+                <ellipse class="bangle-pavement" rx="54" ry="124"/>
+
+                <path class="engraving"
+                  d="M-48 -76 Q0 -91 48 -76 M-51 77 Q0 94 51 77"/>
+
+              </g>
+
+            </g>
+
+
+            <!-- SPARKLES -->
+
+            <g
+              class="bracelet-sparkles"
+              fill="url(#diamondShine)"
+              filter="url(#softGlow)"
+            >
+
+              <path
+                class="bracelet-sparkle sparkle-one"
+                d="M93 78 L99 94 L115 100 L99 106 L93 122 L87 106 L71 100 L87 94Z"
+              />
+
+              <path
+                class="bracelet-sparkle sparkle-two"
+                d="M443 110 L448 123 L461 128 L448 133 L443 146 L438 133 L425 128 L438 123Z"
+              />
+
+              <path
+                class="bracelet-sparkle sparkle-three"
+                d="M390 294 L394 304 L404 308 L394 312 L390 322 L386 312 L376 308 L386 304Z"
+              />
+
+              <circle class="bracelet-glint glint-one" cx="132" cy="214" r="4"/>
+
+              <circle class="bracelet-glint glint-two" cx="365" cy="186" r="3.5"/>
+
+            </g>
+
+          </svg>
+
+
+          <span class="bracelet-orbit orbit-one"></span>
+          <span class="bracelet-orbit orbit-two"></span>
+
+        </div>
+
+
+        <p class="gift-progress" id="giftProgress">
+          A little golden sparkle, made just for you. ♡
+        </p>
+
+
+        <button
+          class="primary-button"
+          id="letterButton"
+          data-next="letter"
+        >
+          Read your letter ✉
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCREEN 4: LETTER -->
+
+    <section class="screen" id="letter" hidden>
+
+      <div class="content letter-content">
+
+        <p class="eyebrow">
+          A few words from the heart
+        </p>
+
+        <div class="letter-envelope">
+          💌
+        </div>
+
+        <h1>
+          A letter for you,
+          <span class="script-name">Manal</span>
+        </h1>
+
+
+        <article class="letter-paper">
+
+          <div class="letter-flower">✿</div>
+
+          <h2>My dearest Manal,</h2>
+
+          <p>
+            Happy Birthday to my beautiful sister!
+            I hope this new chapter brings you endless happiness,
+            peaceful days, exciting adventures, and all the love
+            your heart can hold.
+          </p>
+
+          <p>
+            Never forget how special you are.
+            You deserve to feel loved, celebrated, and appreciated
+            not just today, but every single day.
+            Keep shining, keep dreaming, and never lose that
+            beautiful spark that makes you you.
+          </p>
+
+          <p>
+            Thank you for being you and for making life sweeter
+            just by being in it.
+            I hope this little gift reminds you how much
+            you mean to me.
+          </p>
+
+          <p class="letter-ending">
+            With all my love, always,
+          </p>
+
+          <p class="signature">
+            Your loving sibling
+            <span>♥</span>
+          </p>
+
+        </article>
+
+
+        <p class="closing-line">
+          You are loved more than words can say. ♡
+        </p>
+
+
+        <button
+          class="secondary-button"
+          data-next="welcome"
+        >
+          See your surprise again ↺
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
 </body>
 </html>
